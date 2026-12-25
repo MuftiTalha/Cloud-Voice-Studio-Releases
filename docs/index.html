@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Voice Studio — ZeroLink Family | AI Voice &amp; Key Router</title>
+  <meta name="description" content="Cloud Voice Studio (ZeroLink Family) — DPAPI-encrypted multi-key vault, smart auto-rotation router for ElevenLabs & Google Gemini TTS, live credits, tray alerts & Urdu/Arabic/English voice generation." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #05080f;
+      color: #f4f7fb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .orb-1 { width: 460px; height: 460px; top: -120px; left: -100px; background: radial-gradient(circle, #2dd4bf, transparent 70%); }
+    .orb-2 { width: 440px; height: 440px; top: 25%; right: -120px; background: radial-gradient(circle, #38bdf8, transparent 70%); }
+    .orb-3 { width: 380px; height: 380px; bottom: -120px; left: 32%; background: radial-gradient(circle, #a855f7, transparent 70%); opacity: 0.25; }
+    .glass {
+      background: rgba(15, 22, 34, 0.62);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2dd4bf, #06b6d4);
+      color: #041917;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(45, 212, 191, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      transition: background 0.15s ease;
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.14); }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-5">
+    <!-- Top Nav -->
+    <header class="flex flex-wrap items-center justify-between gap-4 py-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 text-sm font-black text-slate-950 shadow-lg">
+          CV
+        </div>
+        <div>
+          <div class="text-base font-extrabold tracking-tight text-white">Cloud Voice Studio</div>
+          <div class="text-[11px] text-teal-300">ZeroLink Family · by Mufti Talha Ludhianvi</div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="#features" class="btn-glass rounded-xl px-4 py-2 font-semibold">Features</a>
+        <a href="https://muftitalha.github.io/ZeroLink-Releases/" target="_blank" class="btn-glass rounded-xl px-4 py-2 font-semibold">ZeroLink Browser ↗</a>
+        <a id="nav-dl" href="https://github.com/MuftiTalha/Cloud-Voice-Studio-Releases/releases/latest" target="_blank" class="btn-primary rounded-xl px-4 py-2">Download v1.0.0</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="mx-auto max-w-3xl py-14 text-center">
+      <div id="live-ver" class="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-semibold text-teal-300">
+        Latest Release: v1.0.0 · Windows x64 · ZeroLink Family
+      </div>
+      <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Zero dropped generations.<br />
+        <span class="bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-300 bg-clip-text text-transparent">
+          One encrypted voice vault.
+        </span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-300">
+        Manage multiple <strong>ElevenLabs</strong> &amp; <strong>Google Gemini</strong> API keys in Windows DPAPI, monitor live credits, auto-rotate on <code>429</code> / <code>402</code> / <code>401</code>, and generate crisp Urdu, Arabic &amp; English speech from a single ZeroLink-style 3D Glass desktop app.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a id="hero-dl" href="https://github.com/MuftiTalha/Cloud-Voice-Studio-Releases/releases/download/v1.0.0/CloudVoiceStudio-Setup-1.0.0.exe" class="btn-primary rounded-2xl px-7 py-3.5 text-sm">
+          Download Windows Installer (27.97 MB)
+        </a>
+        <a href="https://wa.me/923339209300?text=Assalamu%20Alaikum%2C%20I%20have%20a%20question%20about%20Cloud%20Voice%20Studio." target="_blank" class="btn-glass rounded-2xl px-6 py-3.5 text-sm font-semibold">
+          WhatsApp Support
+        </a>
+      </div>
+      <div class="mt-5 text-[11px] text-slate-400">
+        SHA-256: <code class="text-slate-300">43905DEA4F5EB50E662F1A2A9089EAD1A4C3CAE8C2AD4AA92FF5A6CC2477B76A</code>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-10">
+      <h2 class="mb-8 text-center text-2xl font-bold text-white">Built for Commercial Voice Workflows</h2>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-300">DPAPI Vault</div>
+          <h3 class="mt-2 text-base font-bold text-white">Encrypted Multi-Key Pool</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            All ElevenLabs, Gemini &amp; custom REST keys are encrypted in Windows Credential Manager (DPAPI) — never stored in plaintext config or SQLite.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Auto-Rotation Router</div>
+          <h3 class="mt-2 text-base font-bold text-white">429 / 402 / 401 Failover</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Priority or Round-Robin pooling with <code>Retry-After</code> cooldown honoring, 2× jittered SSL/EOF retry, and local <code>/proxy/*</code> endpoints for external tools.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Live Credits &amp; Budgets</div>
+          <h3 class="mt-2 text-base font-bold text-white">Usage &amp; Alert Engine</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Real-time ElevenLabs remaining characters, Gemini local cost tracking with 80% warn / 100% hard-stop caps, and color-coded System Tray health icon.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-300">Voice Studio</div>
+          <h3 class="mt-2 text-base font-bold text-white">Urdu, Arabic &amp; English</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            1→8 guided funnel with auto Urdu RTL, Speed/Stability/Similarity/Style sliders, Speaker Boost, Text Normalization, Seed, and MP3/WAV studio export.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Hardened Security</div>
+          <h3 class="mt-2 text-base font-bold text-white">Localhost CSRF &amp; Redaction</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Host/Origin CSRF guards on <code>/api/*</code>, proxy traversal blocking, SQLite WAL mode, single-instance lock, and automatic secret redaction in rotating logs.
+          </p>
+        </div>
+        <div class="glass rounded-2xl p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">ZeroLink 3D Glass UI</div>
+          <h3 class="mt-2 text-base font-bold text-white">5 Built-In Glass Themes</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Mono Glass, Obsidian Teal, Spatial Blue, Chrome Neon, and Royal Gold — native lightweight Windows window with zero local ML/GPU bloat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZeroLink Family Cross-Link -->
+    <section class="mx-auto my-10 max-w-4xl">
+      <div class="glass flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">ZeroLink Family</div>
+          <div class="mt-1 text-lg font-bold text-white">Need Multi-Profile Anti-Detect Browsing?</div>
+          <p class="mt-1 text-xs text-slate-300">Check out <strong>ZeroLink</strong> — isolated browser profiles, USB phone proxies, CDP automation &amp; encrypted backups.</p>
+        </div>
+        <a href="https://muftitalha.github.io/ZeroLink-Releases/" target="_blank" class="btn-glass rounded-xl px-5 py-2.5 text-xs font-semibold">
+          Explore ZeroLink ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-white/10 py-8 text-center text-xs text-slate-400">
+      <div class="font-semibold text-white">Developed by Mufti Talha Ludhianvi</div>
+      <div class="mt-1 text-[11px] text-slate-400">
+        Software Engineer · AI Automation &amp; Digital Growth Expert · Founder @ Oud Al Meraj
+      </div>
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11px]">
+        <a href="https://oudalmeraj.pk" target="_blank" class="hover:text-teal-300">oudalmeraj.pk</a>
+        <a href="https://oudalmeraj.com" target="_blank" class="hover:text-teal-300">oudalmeraj.com</a>
+        <a href="https://luxodor.uk" target="_blank" class="hover:text-teal-300">luxodor.uk</a>
+        <a href="https://luxodor.pk" target="_blank" class="hover:text-teal-300">luxodor.pk</a>
+        <a href="https://wa.me/923339209300" target="_blank" class="hover:text-emerald-300">WhatsApp</a>
+        <a href="mailto:Talhahmufti@gmail.com" class="hover:text-sky-300">Talhahmufti@gmail.com</a>
+      </div>
+      <div class="mt-4 text-[10.5px] text-slate-500">© 2026 ZeroLink Family · Cloud Voice Studio · All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('https://api.github.com/repos/MuftiTalha/Cloud-Voice-Studio-Releases/releases/latest');
+        if (!res.ok) return;
+        const data = await res.json();
+        const tag = data.tag_name || '';
+        const exe = (data.assets || []).find((a) => a.name && a.name.endsWith('.exe'));
+        if (tag) {
+          document.getElementById('live-ver').textContent =
+            'Latest Release: ' + tag + ' · Windows x64 · ZeroLink Family';
+        }
+        if (exe && exe.browser_download_url) {
+          document.getElementById('hero-dl').href = exe.browser_download_url;
+          document.getElementById('nav-dl').href = exe.browser_download_url;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
