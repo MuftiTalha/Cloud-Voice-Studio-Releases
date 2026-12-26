@@ -209,7 +209,20 @@
     <!-- Pricing -->
     <section id="pricing" class="py-12">
       <h2 class="mb-3 text-center text-2xl font-bold tracking-tight text-white">Simple, Transparent Plans</h2>
-      <p class="mb-9 text-center text-xs text-stone-400">Ed25519 offline signed <code>ZV-...</code> license keys · 1-PC Machine ID binding.</p>
+      <p class="mb-6 text-center text-xs text-stone-400">Ed25519 offline signed <code>ZV-...</code> license keys · 1-PC Machine ID binding.</p>
+
+      <!-- Monthly / Yearly Toggle -->
+      <div class="mb-9 flex justify-center">
+        <div class="glass-luxe inline-flex items-center gap-1 rounded-2xl p-1.5">
+          <button type="button" id="bill-monthly" onclick="setBilling('monthly')" class="rounded-xl bg-gradient-to-r from-[#ffe7a8] to-[#e8b95c] px-5 py-2 text-xs font-extrabold text-[#140d02] transition">
+            Monthly
+          </button>
+          <button type="button" id="bill-yearly" onclick="setBilling('yearly')" class="inline-flex items-center gap-1.5 rounded-xl px-5 py-2 text-xs font-bold text-stone-300 transition hover:text-white">
+            Yearly <span class="rounded-full bg-amber-300/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">30% OFF</span>
+          </button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div class="glass-luxe flex flex-col rounded-2xl p-6">
           <div class="text-xs font-bold uppercase tracking-widest text-stone-400">Free</div>
@@ -226,8 +239,8 @@
         <div class="glass-luxe relative flex flex-col rounded-2xl border-amber-300/60 p-6 ring-1 ring-amber-300/30">
           <span class="absolute -top-3 right-5 rounded-full bg-gradient-to-r from-[#ffe7a8] to-[#e8b95c] px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#140d02]">Most Popular</span>
           <div class="text-xs font-bold uppercase tracking-widest text-amber-300">Pro</div>
-          <div class="mt-2 flex items-baseline gap-1"><span class="text-3xl font-extrabold text-white">$1</span><span class="text-xs text-stone-400">/month</span></div>
-          <div class="mt-1 text-[11px] text-stone-400">$8.40 / year · 30% off</div>
+          <div class="mt-2 flex items-baseline gap-1"><span id="price-pro" class="text-3xl font-extrabold text-white">$1</span><span class="text-xs text-stone-400">/month</span></div>
+          <div id="sub-pro" class="mt-1 text-[11px] text-stone-400">Billed monthly · 10 keys</div>
           <ul class="mt-5 flex-1 space-y-2 text-xs text-stone-200">
             <li>✓ <strong>10 API Keys</strong> + 3 Custom APIs</li>
             <li>✓ <strong>700 min / month</strong> speech</li>
@@ -235,19 +248,19 @@
             <li>✓ Local Router <code>/proxy/*</code> + WAV</li>
             <li>✓ Encrypted <code>.zvbak</code> Backup &amp; Auto-Refresh</li>
           </ul>
-          <a href="https://wa.me/923339209300?text=Assalamu%20Alaikum%2C%20I%20want%20to%20order%20ZeroVoice%20PRO%20(%241%2Fmonth)." target="_blank" class="btn-gold mt-6 rounded-xl py-2.5 text-center text-xs">Order PRO Key</a>
+          <a id="cta-pro" href="https://wa.me/923339209300?text=Assalamu%20Alaikum%2C%20I%20want%20to%20order%20ZeroVoice%20PRO%20Monthly%20(%241%2Fmonth)." target="_blank" class="btn-gold mt-6 rounded-xl py-2.5 text-center text-xs">Order PRO Key</a>
         </div>
         <div class="glass-luxe flex flex-col rounded-2xl p-6">
           <div class="text-xs font-bold uppercase tracking-widest text-amber-200">Unlimited</div>
-          <div class="mt-2 flex items-baseline gap-1"><span class="text-3xl font-extrabold text-white">$5</span><span class="text-xs text-stone-400">/month</span></div>
-          <div class="mt-1 text-[11px] text-stone-400">$42 / year · 30% off</div>
+          <div class="mt-2 flex items-baseline gap-1"><span id="price-unlimited" class="text-3xl font-extrabold text-white">$5</span><span class="text-xs text-stone-400">/month</span></div>
+          <div id="sub-unlimited" class="mt-1 text-[11px] text-stone-400">Billed monthly · Unlimited keys</div>
           <ul class="mt-5 flex-1 space-y-2 text-xs text-stone-300">
             <li>✓ <strong>Unlimited Keys &amp; Custom APIs</strong></li>
             <li>✓ <strong>Unlimited Minutes / month</strong></li>
             <li>✓ All Pro Router &amp; Backup Features</li>
             <li>✓ Direct Developer Support</li>
           </ul>
-          <a href="https://wa.me/923339209300?text=Assalamu%20Alaikum%2C%20I%20want%20to%20order%20ZeroVoice%20UNLIMITED%20(%245%2Fmonth)." target="_blank" class="btn-obsidian mt-6 rounded-xl py-2.5 text-center text-xs font-semibold">Order Unlimited Key</a>
+          <a id="cta-unlimited" href="https://wa.me/923339209300?text=Assalamu%20Alaikum%2C%20I%20want%20to%20order%20ZeroVoice%20UNLIMITED%20Monthly%20(%245%2Fmonth)." target="_blank" class="btn-obsidian mt-6 rounded-xl py-2.5 text-center text-xs font-semibold">Order Unlimited Key</a>
         </div>
       </div>
     </section>
@@ -271,6 +284,40 @@
   </div>
 
   <script>
+    function setBilling(mode) {
+      const isYearly = mode === 'yearly';
+      const btnM = document.getElementById('bill-monthly');
+      const btnY = document.getElementById('bill-yearly');
+      const activeCls = 'rounded-xl bg-gradient-to-r from-[#ffe7a8] to-[#e8b95c] px-5 py-2 text-xs font-extrabold text-[#140d02] transition';
+      const idleCls = 'rounded-xl px-5 py-2 text-xs font-bold text-stone-300 transition hover:text-white';
+      btnM.className = isYearly ? idleCls : activeCls;
+      btnY.className = (isYearly ? activeCls : idleCls) + ' inline-flex items-center gap-1.5';
+
+      const plans = [
+        { id: 'pro', name: 'PRO', monthly: 1, meta: '10 keys · 700 min/mo' },
+        { id: 'unlimited', name: 'UNLIMITED', monthly: 5, meta: 'Unlimited keys & min' },
+      ];
+      plans.forEach((p) => {
+        const priceEl = document.getElementById('price-' + p.id);
+        const subEl = document.getElementById('sub-' + p.id);
+        const ctaEl = document.getElementById('cta-' + p.id);
+        if (isYearly) {
+          const discMo = (p.monthly * 0.7).toFixed(2);
+          const yearlyTotal = (p.monthly * 12 * 0.7).toFixed(2);
+          const save = (p.monthly * 12 * 0.3).toFixed(2);
+          priceEl.textContent = '$' + discMo;
+          subEl.innerHTML = '<span class="text-amber-300 font-semibold">$' + yearlyTotal + '/year</span> · Save $' + save + ' (30% off)';
+          const msg = 'Assalamu Alaikum, I want to order ZeroVoice ' + p.name + ' Yearly ($' + yearlyTotal + '/year — 30% OFF).';
+          ctaEl.href = 'https://wa.me/923339209300?text=' + encodeURIComponent(msg);
+        } else {
+          priceEl.textContent = '$' + p.monthly;
+          subEl.textContent = 'Billed monthly · ' + p.meta;
+          const msg = 'Assalamu Alaikum, I want to order ZeroVoice ' + p.name + ' Monthly ($' + p.monthly + '/month).';
+          ctaEl.href = 'https://wa.me/923339209300?text=' + encodeURIComponent(msg);
+        }
+      });
+    }
+
     (async function () {
       try {
         const res = await fetch('https://api.github.com/repos/MuftiTalha/Cloud-Voice-Studio-Releases/releases/latest');
